@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "qTmWzK5Ft73Jc4LRlf2o9Q/mqGoMrCYbO9kjJl2137I=",
+  "Source": "NonSearchableFileToSearchableFileConverter",
+  "BasePath": "_content/NonSearchableFileToSearchableFileConverter",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

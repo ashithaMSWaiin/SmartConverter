@@ -1,0 +1,66 @@
+
+
+<div class="pdf-bg">
+  <div class="pdf-header">
+    <img src="assets/logo.png" alt="WAI Technologies" class="logo" />
+    <h2 class="tagline">wai technologies</h2>
+    <h1 class="title">PDF Converter</h1>
+  </div>
+
+  <div class="pdf-card">
+    <!-- Tabs -->
+    <div class="tabs">
+      <button
+        class="tab"
+        [class.active]="activeTab === 'folder'"
+        (click)="activeTab = 'folder'"
+      >
+        Folder Upload
+      </button>
+      <button
+        class="tab"
+        [class.active]="activeTab === 'file'"
+        (click)="activeTab = 'file'"
+      >
+        File Upload
+      </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      <!-- Folder Upload -->
+      <div *ngIf="activeTab === 'folder'">
+        <label class="label">Folder Path <span class="required">*</span></label>
+
+        <div *ngFor="let path of folderPaths; let i = index" class="input-row">
+          <input
+            [(ngModel)]="folderPaths[i]"
+            placeholder="Enter Folder Path"
+            class="input"
+          />
+          <button type="button" class="remove-btn" (click)="removePath(i)">✖</button>
+        </div>
+
+        <button type="button" class="add-btn" (click)="addPath()">+ Add Path</button>
+      </div>
+
+      <!-- File Upload -->
+      <div *ngIf="activeTab === 'file'">
+        <label class="label">Upload Files:</label>
+        <input type="file" multiple (change)="onFilesSelected($event)" class="input" />
+        <ul class="file-list">
+          <li *ngFor="let file of selectedFiles">
+            {{ file.name }}
+            <button class="remove-btn-file" (click)="removeFile(file)">✖</button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-group">
+        <button class="reset-btn" (click)="reset()">Reset</button>
+        <button class="convert-btn" (click)="convert()">Convert</button>
+      </div>
+    </div>
+  </div>
+</div>
